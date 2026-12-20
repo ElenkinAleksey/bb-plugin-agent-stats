@@ -1,6 +1,6 @@
 ## See the current turn at a glance
 
-The preview is rendered from the plugin component with recorded Codex metrics.
+The preview uses illustrative sample data. Generation speed and provider step are not available in this version.
 
 Agent Stats puts a compact status line beside the microphone in the bb composer. Click it for a fuller view, or move the line above the composer in plugin settings. Choose which metrics appear in the compact line.
 

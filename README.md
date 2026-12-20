@@ -6,7 +6,7 @@ Agent Stats adds a compact line beside the microphone in [bb](https://getbb.app/
 
 ![Agent Stats component preview](screenshots/agent-stats-codex.png)
 
-*Preview rendered from the plugin component with recorded Codex metrics.*
+*Illustrative sample data. Generation speed and provider step are not available in this version.*
 
 ## At a glance
 
