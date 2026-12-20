@@ -26,7 +26,7 @@
   "bbMarketplace": {
     "category": "token-usage-and-limits",
     "screenshots": [
-      "./screenshots/agent-stats-codex.png"
+      "./screenshots/agent-stats-demo-v2.png"
     ]
   },
   "dependencies": {
