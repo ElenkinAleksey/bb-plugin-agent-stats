@@ -1,5 +1,7 @@
 # Agent Stats
 
+For project context, requirements and the roadmap, see [SPEC.md](SPEC.md).
+
 **See how an agent turn is progressing, without leaving the composer.**
 
 Agent Stats adds a compact line beside the microphone in [bb](https://getbb.app/). Click it to open a fuller view of the turn, including token counts, elapsed time, tool calls and context usage when bb receives those values from the provider. You can move the line above the composer in the plugin settings.
