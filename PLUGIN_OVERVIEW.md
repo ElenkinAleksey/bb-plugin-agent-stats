@@ -1,5 +1,7 @@
 ## See the current turn at a glance
 
+The preview is rendered from the plugin component with recorded Codex metrics.
+
 Agent Stats puts a compact status line beside the microphone in the bb composer. Click it for a fuller view, or move the line above the composer in plugin settings. Choose which metrics appear in the compact line.
 
 When bb receives the data from your provider, the details can show output, input, cached and reasoning tokens, elapsed time, tool calls and context usage. Missing values appear as a dash.

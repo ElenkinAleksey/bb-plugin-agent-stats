@@ -4,6 +4,10 @@
 
 Agent Stats adds a compact line beside the microphone in [bb](https://getbb.app/). Click it to open a fuller view of the turn, including token counts, elapsed time, tool calls and context usage when bb receives those values from the provider. You can move the line above the composer in the plugin settings.
 
+![Agent Stats component preview](screenshots/agent-stats-codex.png)
+
+*Preview rendered from the plugin component with recorded Codex metrics.*
+
 ## At a glance
 
 ```text
