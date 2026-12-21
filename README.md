@@ -8,19 +8,21 @@ Agent Stats adds a compact line beside the microphone in [bb](https://getbb.app/
 
 ![Agent Stats component preview](screenshots/agent-stats-demo-v2.png)
 
-*Illustrative sample data. Generation speed and provider step are not available in this version.*
+*Illustrative sample data. This preview shows the older speed label.*
 
 ## At a glance
 
 ```text
-⚡ 42.8 effective tok/s (last update) · Turn 12
+⚡ 42.8 tok/s · Turn 12
 ```
 
-The expanded view can show output, input, cached and reasoning tokens; elapsed time; tool calls; context usage. A dash means bb has not provided enough information to calculate a value. Pure generation speed and provider-native step count are not available in this version.
+The expanded view can show output, input, cached and reasoning tokens; elapsed time; tool calls; context usage. A dash means bb has not provided enough information to calculate a value. Provider-native step count is unavailable.
 
 ## What the speed means
 
-**Effective speed** divides output tokens by wall-clock turn time, including time spent waiting and running tools. It is not the model's raw generation speed. During a running turn, the value is measured through the **last usage update** and stays fixed until a newer one arrives. After the turn completes, it uses the full turn duration. For example, 600 tokens over a 300-second turn is 2.0 effective tok/s, even if the model generated those tokens much faster between tool calls.
+**Generation speed** (tok/s) uses the sum of reported output tokens divided by the sum of measured response durations in retained thread history. Each duration runs from the first text fragment received by bb to completion of the same assistant message. This excludes initial waiting and tool execution. Buffering and network delays can affect the estimate. The value stays fixed until another measurable response arrives. A dash means no usable sample.
+
+Codex supplies last-request counts. For Claude Code and Polza, turn counts are usable only for a single response without tools. Steps with reported reasoning tokens, missing timestamps or missing counts are skipped. Other providers, including DeepSeek via ACP, have no speed reading until their token accounting is supported.
 
 ## Providers and availability
 
@@ -38,10 +40,10 @@ Providers account for input and cached tokens differently: Codex includes cache 
 
 Requires bb **0.52 or later** and Plugin SDK **0.6.255 or later**. The chosen agent provider and any required accounts or model access are separate from this plugin.
 
-After the public release, install from bb's Plugins page or from the GitHub source:
+Install from bb's Plugins page or from the GitHub source:
 
 ```sh
-bb plugin install 'git:https://github.com/ElenkinAleksey/bb-plugin-agent-stats.git@^0.1.0'
+bb plugin install 'git:https://github.com/ElenkinAleksey/bb-plugin-agent-stats.git@^0.2.0'
 ```
 
 For development, clone the repository, install dependencies, and register the local directory:

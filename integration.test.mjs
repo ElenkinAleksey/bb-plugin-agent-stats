@@ -19,3 +19,24 @@ test('loads bounded history once, then requests only newer events', async () => 
     assert.equal(calls[1].order, 'asc');
   } finally { await harness.lifecycle.dispose(); }
 });
+test('projects first text delta and returns only the estimated speed', async () => {
+  const item = {id:'m',type:'agentMessage'};
+  const rows = [
+    ['turn/started',{}],
+    ['item/started',{item}],
+    ['item/agentMessage/delta',{itemId:'m',delta:'private text'}],
+    ['item/agentMessage/delta',{itemId:'m',delta:'more'}],
+    ['item/completed',{item}],
+    ['thread/tokenUsage/updated',{tokenUsage:{last:{outputTokens:80}}}],
+  ].map(([type,data],i)=>({type,data,seq:i+1,createdAt:i*1000,scope:{kind:'turn',turnId:'one'}}));
+  const {bb,harness} = createFakePluginHost({pluginId:'agent-stats',sdk:{threads:{
+    get: async () => ({providerId:'codex'}),
+    events: {list: async args => rows.filter(row=>args.types.includes(row.type)).reverse()}
+  }}});
+  try {
+    await plugin(bb);
+    const result = await harness.behavior.callRpc('stats',{threadId:'t'});
+    assert.equal(result.generationSpeed,40);
+    assert.ok(!JSON.stringify(result).includes('private text'));
+  } finally { await harness.lifecycle.dispose(); }
+});

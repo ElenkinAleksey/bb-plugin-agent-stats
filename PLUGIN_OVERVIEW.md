@@ -1,6 +1,6 @@
 ## See the current turn at a glance
 
-The preview uses illustrative sample data. Generation speed and provider step are not available in this version.
+The preview uses illustrative sample data. This preview shows the older speed label.
 
 Agent Stats puts a compact status line beside the microphone in the bb composer. Click it for a fuller view, or move the line above the composer in plugin settings. Choose which metrics appear in the compact line.
 
@@ -8,7 +8,9 @@ When bb receives the data from your provider, the details can show output, input
 
 ## Understand the speed
 
-Effective speed is output tokens divided by elapsed turn time, including waiting and tool execution. It is not the model's raw generation speed. During a turn the number is a snapshot through the last usage update; after completion it covers the full turn. Pure generation speed and provider-native step count are not available in this version.
+**Generation speed** (tok/s) uses the sum of reported output tokens divided by the sum of measured response durations in retained thread history. Each duration runs from the first text fragment received by bb to completion of the same assistant message. This excludes initial waiting and tool execution. Buffering and network delays can affect the estimate. The value stays fixed until another measurable response arrives. A dash means no usable sample.
+
+Codex supplies last-request counts. For Claude Code and Polza, turn counts are usable only for a single response without tools. Steps with reported reasoning tokens, missing timestamps or missing counts are skipped. Other providers, including DeepSeek via ACP, have no speed reading until their token accounting is supported.
 
 ## Providers and privacy
 
